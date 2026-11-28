@@ -1,0 +1,54 @@
+<header class="topo">
+  <h1>Mikrokosmos <span>Cardápio</span></h1>
+  <p>Cardápio digital lendo a API em Spring Boot e MySQL</p>
+</header>
+
+<main>
+  @if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  }
+
+  <nav class="filtros">
+    @for (c of categorias(); track c) {
+      <button [class.ativo]="filtro() === c" (click)="filtro.set(c)">{{ c }}</button>
+    }
+  </nav>
+
+  @if (carregando()) {
+    <p>Carregando cardápio...</p>
+  }
+
+  <section class="grade">
+    @for (p of visiveis(); track p.id) {
+      <article class="cartao">
+        <small>{{ nomeCategoria(p) }}</small>
+        <h3>{{ p.nome }}</h3>
+        <p>{{ p.descricao }}</p>
+        <div class="rodape">
+          <strong>{{ p.preco | currency: 'BRL' }}</strong>
+          <button class="apagar" (click)="apagar(p)">Apagar</button>
+        </div>
+      </article>
+    }
+  </section>
+
+  <section class="form">
+    <h2>Novo prato</h2>
+    <label>Nome
+      <input placeholder="Ex.: Ramen de teste" [(ngModel)]="novo.nome" name="nome" />
+    </label>
+    <label>Descrição
+      <input placeholder="Descrição do prato" [(ngModel)]="novo.descricao" name="descricao" />
+    </label>
+    <label>Preço (R$)
+      <input type="number" [(ngModel)]="novo.preco" name="preco" />
+    </label>
+    <label>Categoria (número do id, por exemplo 1)
+      <input type="number" [(ngModel)]="novo.categoriaId" name="categoriaId" />
+    </label>
+    <button (click)="criar()">Adicionar</button>
+    @if (mensagem()) {
+      <p class="msg">{{ mensagem() }}</p>
+    }
+  </section>
+</main>

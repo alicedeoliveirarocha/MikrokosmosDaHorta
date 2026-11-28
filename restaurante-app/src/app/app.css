@@ -1,0 +1,22 @@
+:host { display: block; min-height: 100vh; background: #1B1033; color: #F3EEFB; font-family: system-ui, sans-serif; }
+.topo { padding: 32px 24px 8px; text-align: center; }
+.topo h1 { margin: 0; font-size: 2.4rem; }
+.topo h1 span { color: #FF5FA2; }
+.topo p { opacity: .7; }
+main { max-width: 1000px; margin: 0 auto; padding: 16px 24px 48px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+button { background: #2A1A4D; color: #F3EEFB; border: 1px solid #4B3A7A; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+button.ativo { background: #FF5FA2; color: #1B1033; border-color: #FF5FA2; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.cartao { background: #2A1A4D; border-radius: 16px; padding: 20px; }
+.cartao small { color: #FF5FA2; text-transform: uppercase; letter-spacing: 1px; }
+.cartao h3 { margin: 8px 0; }
+.rodape { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.apagar { background: transparent; border-color: #FF5FA2; color: #FF5FA2; padding: 4px 12px; }
+.form { margin-top: 32px; background: #2A1A4D; border-radius: 16px; padding: 20px; display: grid; gap: 10px; }
+.form h2 { margin: 0; }
+.form input { padding: 10px; border-radius: 8px; border: 1px solid #4B3A7A; background: #1B1033; color: #F3EEFB; }
+.form button { background: #FF5FA2; color: #1B1033; border-color: #FF5FA2; font-weight: 700; }
+.erro { background: #5a1030; padding: 12px; border-radius: 8px; }
+.msg { margin: 0; }
+.form label { display: grid; gap: 4px; font-size: .9rem; opacity: .9; }
